@@ -87,19 +87,38 @@
         </div>
       </article>
 
-      <!-- Timeline Maker: live on GitHub Pages -->
+      <!-- Timeline Maker: live on GitHub Pages. Its moving showcase is the one on its own home screen (timeline-showcase.js) -->
       <article class="project">
-        <a class="shot" href="https://tabspacecrafting.github.io/timeline-maker/" aria-label="Open Timeline Maker">
-          <div class="shot-bar" aria-hidden="true">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="url">tabspacecrafting.github.io/timeline-maker</span>
-          </div>
-          <picture>
-            <source srcset="images/tm-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="images/tm-light.webp" width="1600" height="960"
-                 alt="Timeline Maker's home screen, previewing the Apollo 11 example: launch, landing and splashdown on a timeline">
-          </picture>
-        </a>
+        <div class="showcase">
+          <a class="shot" href="https://tabspacecrafting.github.io/timeline-maker/" aria-label="Open Timeline Maker">
+            <div class="shot-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">tabspacecrafting.github.io/timeline-maker</span>
+            </div>
+            <noscript>
+              <style>.sc-card, .sc-credits { display: none !important; }</style>
+              <picture>
+                <source srcset="images/tm-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="images/tm-light.webp" width="1600" height="960" alt="">
+              </picture>
+            </noscript>
+            <span class="sc-card"><span class="sc-stack" aria-hidden="true"></span></span>
+          </a>
+          <div class="sc-tabs" role="group" aria-label="Kinds of timeline"></div>
+          <details class="sc-credits">
+            <summary>Photo credits</summary>
+            <ul>
+              <li>Pyramids: <a href="https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg">Ricardo Liberato</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+              <li>Internet: <a href="https://commons.wikimedia.org/wiki/File:BBN_Interface_Message_Processor_CHM.agr.jpg">ArnoldReinhold</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+              <li>Peter Dinklage: <a href="https://commons.wikimedia.org/wiki/File:Peter_Dinklage_by_Gage_Skidmore_2.jpg">Gage Skidmore</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+              <li>Tom Cruise: <a href="https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg">Kevin Paul</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+              <li>Michael Jordan: <a href="https://commons.wikimedia.org/wiki/File:Jordan_by_Lipofsky_16577.jpg">Steve Lipofsky</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+              <li>Shaquille O'Neal: <a href="https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal1.jpg">Keith Allison</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+              <li>Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a>, MIT licence</li>
+              <li>All others are in the public domain, most of them from NASA</li>
+            </ul>
+          </details>
+        </div>
         <div class="about-project">
           <div class="project-head">
             <img class="app-icon" src="images/timeline-maker.svg" alt="" width="44" height="44">
@@ -213,5 +232,6 @@
     <a href="https://github.com/Tabspacecrafting">github.com/Tabspacecrafting</a>
   </footer>
   <script src="script.js"></script>
+  <script src="timeline-showcase.js"></script>
 </body>
 </html>
