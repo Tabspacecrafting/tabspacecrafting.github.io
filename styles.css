@@ -101,7 +101,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Projects ---------- */
 
-.projects { display: grid; gap: 28px; }
+.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 
 .project {
   display: grid;
@@ -165,32 +165,85 @@ a.shot:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .shot-credit { margin: 4px 0 0; color: var(--faint); font-size: 0.72rem; line-height: 1.4; }
 .shot-credit a { color: inherit; }
 
-/* Slideshow: the pictures side by side in a row that scrolls sideways and stops at each (script.js moves it on,
-   makes it go round and works the dots) */
-.slides {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  background: #0f0b14;
-}
-.slides::-webkit-scrollbar { display: none; }
-.slides img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; user-select: none; }
-.slides.dragging { scroll-snap-type: none; cursor: grabbing; }
+/* ---------- Ranked Cinema's card: a filmed tour of the site ---------- */
+/* As wide as the page, with everything under one another. script.js plays the films and picks the text under them. */
+.project.wide { display: block; }
+.wide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+.wide-head .project-head { margin: 0; }
+.wide-lead { max-width: 720px; margin: 0 0 20px; }
+.wide-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 20px; }
+.wide-foot .tags, .wide-foot .shot-credit { margin: 0; }
 
-.slide-dots { flex: none; display: flex; }
-.slide-dots[hidden] { display: none; }
-.slide-dots input {
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  margin: 0;
+.tour-screen { position: relative; }
+.tour-film { touch-action: pan-y pinch-zoom; position: relative; aspect-ratio: 1680 / 1050; overflow: hidden; background: #0f0b14; }
+.tour-film picture, .tour-film img, .tour-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-film video { opacity: 0; transition: opacity 0.35s ease; }
+.tour-film video.on { opacity: 1; }
+/* (in the browser bar, so it covers nothing of the film) */
+.tour.ready .shot-bar { padding-right: 48px; }
+.tour-pause {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
   cursor: pointer;
-  color: var(--faint);
-  background: radial-gradient(circle, currentColor 3.5px, transparent 4.5px);
 }
-.slide-dots input:checked { color: var(--accent); }
+.tour-pause[hidden] { display: none; }
+.tour-pause:hover { background: var(--accent-soft); color: var(--accent); }
+.tour-pause::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: auto;
+  background: currentColor;
+  clip-path: path("M2 1h4v12h-4zM8 1h4v12h-4z");
+}
+.tour-pause.stopped::before { clip-path: path("M3 1l10 6-10 6z"); }
+
+.tour-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.tour-tabs[hidden] { display: none; }
+.tour-tab {
+  position: relative;
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+}
+.tour-tab:hover { color: var(--text); border-color: var(--faint); }
+.tour-tab[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.tour-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+/* The texts lie on top of each other, so the card keeps its height; without JavaScript they're a plain list */
+.tour-text { display: grid; gap: 14px; max-width: 640px; margin: 18px auto 0; text-align: center; }
+.tour-text h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; }
+.tour-text p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.tour.ready .tour-text > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.tour.ready .tour-text > .on { opacity: 1; visibility: visible; transition: opacity 0.3s ease 0.1s; }
+
+/* Phones get films of the site's phone layout */
+@media (max-width: 600px) {
+  .tour-film { aspect-ratio: 780 / 1200; }
+  .tour-tabs { justify-content: flex-start; flex-wrap: nowrap; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scrollbar-width: none; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { flex: none; }
+  .tour-text { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-film video, .tour.ready .tour-text > div, .tour.ready .tour-text > .on { transition: none; }
+}
 
 /* How many people have the site open (script.js fills it in); a grey dot for nobody */
 .online { margin-left: 8px; color: var(--muted); font-size: 0.8rem; white-space: nowrap; }

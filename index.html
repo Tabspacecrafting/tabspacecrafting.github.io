@@ -34,35 +34,9 @@
     <section id="projects" class="projects" aria-label="Projects">
 
       <!-- Ranked Cinema: live. Dark only, so the same screenshots for both colour schemes; its code is private.
-           The three pictures take turns and can be swiped (script.js, "Slideshow") -->
-      <article class="project">
-        <div class="slideshow">
-          <a class="shot" href="https://rankedcinema.com/" aria-label="Open Ranked Cinema">
-            <div class="shot-bar" aria-hidden="true">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="url">rankedcinema.com</span>
-            </div>
-            <div class="slides" tabindex="-1">
-              <img src="images/rc-top-films.webp" width="1600" height="960"
-                   alt="Ranked Cinema's Top films page: film posters numbered from 1, each with its average score out of 10">
-              <img src="images/rc-ratings.webp" width="1600" height="960"
-                   alt="A graph of 917 ratings on Ranked Cinema, one coloured bar for every tenth of a point">
-              <img src="images/rc-cinema-sort.webp" width="1600" height="960"
-                   alt="The game Cinema Sort: five films in order of release on a timeline, and a sixth to place">
-            </div>
-          </a>
-          <div class="shot-foot">
-            <p class="shot-credit">
-              Film posters © their studios, from <a href="https://www.themoviedb.org/">TMDB</a>.
-            </p>
-            <div class="slide-dots" role="radiogroup" aria-label="Choose a picture" hidden>
-              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Top films" title="Top films">
-              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Ratings graph" title="Ratings graph">
-              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Cinema Sort" title="Cinema Sort">
-            </div>
-          </div>
-        </div>
-        <div class="about-project">
+           The films play in turn, each with its own text (script.js, "The tour of Ranked Cinema") -->
+      <article class="project wide">
+        <div class="wide-head">
           <div class="project-head">
             <img class="app-icon" src="images/ranked-cinema.svg" alt="" width="44" height="44">
             <div>
@@ -70,20 +44,85 @@
               <span class="status live">Live</span><span class="online" data-online="ranked-cinema" hidden></span>
             </div>
           </div>
-          <p>
-            Rate, review, rank and talk about films, shows, seasons and episodes.
-          </p>
-          <ul class="points">
-            <li>Rate with decimals. When two titles tie, it asks which you liked more, so your list is an exact order</li>
-            <li>Follow friends to see their scores next to yours, and import your ratings from other platforms</li>
-            <li>Film games to play in between, like Film Draft, Cinema Sort and Name That Frame</li>
-          </ul>
+          <a class="btn primary" href="https://rankedcinema.com/">Open the site</a>
+        </div>
+        <p class="wide-lead">
+          Rate, review, rank and talk about films, shows, seasons and episodes. Follow friends to see their scores next to
+          yours, and import your ratings from other platforms.
+        </p>
+        <div class="tour">
+          <div class="tour-screen">
+            <a class="shot" href="https://rankedcinema.com/" aria-label="Open Ranked Cinema">
+              <div class="shot-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">rankedcinema.com</span>
+              </div>
+              <div class="tour-film">
+                <picture>
+                  <source srcset="videos/rc-profile-phone.webp" media="(max-width: 600px)">
+                  <img src="videos/rc-profile.webp" width="1680" height="1050" alt="A member's profile on Ranked Cinema">
+                </picture>
+              </div>
+            </a>
+            <button type="button" class="tour-pause" hidden></button>
+          </div>
+          <div class="tour-tabs" role="group" aria-label="Pages of Ranked Cinema" hidden>
+            <button type="button" class="tour-tab" data-clip="profile" data-url="/profile">Profile<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="ranking" data-url="/user/reelrobin/ranking/films">Ranked list<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="reviews" data-url="/user/reelrobin/diary">Reviews<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="stubs" data-url="/user/reelrobin/stubs">Stubs<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="ratings" data-url="/user/reelrobin/ratings">Ratings graph<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="search" data-url="/search">Search<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="history" data-url="/watch-history">Watch history<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="sort" data-url="/cinema-sort">Cinema Sort<span class="tour-progress"></span></button>
+            <button type="button" class="tour-tab" data-clip="draft" data-url="/film-draft">Film Draft<span class="tour-progress"></span></button>
+          </div>
+          <div class="tour-text">
+            <div data-clip="profile">
+              <h3>Your profile</h3>
+              <p>A banner from a film you love, your favourites in as many themed rows as you like, your ratings, your ticket stubs, and the shows you’re in the middle of with the next episode ready.</p>
+            </div>
+            <div data-clip="ranking">
+              <h3>Everything you’ve seen, in order</h3>
+              <p>Every film you rate gets an exact place in your list. You rate with decimals, and when two titles tie, it asks which you liked more. Shows, seasons and episodes have lists of their own.</p>
+            </div>
+            <div data-clip="reviews">
+              <h3>A diary of what you watched</h3>
+              <p>Each viewing is an entry with its date, your score and, if you like, a review. Filter it to the ones with a written review and open one to read it, like it or talk about it.</p>
+            </div>
+            <div data-clip="stubs">
+              <h3>Keep the ticket</h3>
+              <p>Add a stub to any viewing: the cinema, the screen format, your seat, or the sofa, or the train you watched it on. They’re collected on one page, coloured by where you were.</p>
+            </div>
+            <div data-clip="ratings">
+              <h3>How you really rate</h3>
+              <p>One bar for every tenth of a point. Move over the bars to see how often you gave a score, and choose one to list the titles behind it.</p>
+            </div>
+            <div data-clip="search">
+              <h3>Find something to watch</h3>
+              <p>Search films, shows, people, studios, members, reviews and posts, or browse: new picks every day, what’s in cinemas, hidden gems, films people love or hate, and more.</p>
+            </div>
+            <div data-clip="history">
+              <h3>Catch up in minutes</h3>
+              <p>New here? This page lists the films and shows most people have seen, most watched first. Mark each one as seen, review it, or skip it, and undo any step.</p>
+            </div>
+            <div data-clip="sort">
+              <h3>Game: Cinema Sort</h3>
+              <p>Put films on a timeline in the order they came out, one at a time. One wrong place ends the game. There’s a daily challenge that’s the same for everyone, and a Limitless mode.</p>
+            </div>
+            <div data-clip="draft">
+              <h3>Game: Film Draft</h3>
+              <p>Five films come up one by one, and each goes into a category for good: rating, box office, low budget, short runtime or recent. At the end you see the best draft you could have made.</p>
+            </div>
+          </div>
+        </div>
+        <div class="wide-foot">
           <ul class="tags" aria-label="Built with">
             <li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Cloudflare</li>
           </ul>
-          <div class="links">
-            <a class="btn primary" href="https://rankedcinema.com/">Open the site</a>
-          </div>
+          <p class="shot-credit">
+            Robin Reels is a made-up member. Film posters and stills © their studios, from <a href="https://www.themoviedb.org/">TMDB</a>.
+          </p>
         </div>
       </article>
 

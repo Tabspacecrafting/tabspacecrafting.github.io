@@ -1,126 +1,138 @@
-// The portfolio's only JavaScript: the slideshow on Ranked Cinema's card, and how many people are online on each site.
-// The page works without it: the pictures can still be swiped, and the numbers just aren't there.
+// The portfolio's JavaScript (with timeline-showcase.js): the filmed tour on Ranked Cinema's card, and how many people
+// are online on each site. The page works without it: the tour is a still picture with all its texts under it.
 
-// ---------- Slideshow ----------
-// The pictures sit side by side in a row that scrolls sideways and snaps to each one (styles.css), so swiping is the
-// browser's own. This adds: moving on every 5 seconds, going round (a copy of the last picture before the first and of
-// the first after the last), dragging with a mouse, and the dots. Swiping, dragging or choosing a dot ends the cycling.
+// ---------- The tour of Ranked Cinema ----------
+// One short film per page of the site (videos/rc-<clip>.mp4, and -phone.mp4 for narrow windows), each with a button and a
+// text. They play one after another while the card is on screen; a button or a swipe goes to another. Only the film on
+// show is loaded, and the next one shortly before its turn. With reduced motion or data saving on, nothing plays until
+// the visitor presses play.
 
-const SLIDE_MS = 5000;
+for (const tour of document.querySelectorAll('.tour')) {
+  const film = tour.querySelector('.tour-film');
+  const url = tour.querySelector('.url');
+  const tabs = [...tour.querySelectorAll('.tour-tab')];
+  const texts = [...tour.querySelectorAll('.tour-text > div')];
+  const pause = tour.querySelector('.tour-pause');
+  const narrow = matchMedia('(max-width: 600px)');
+  const site = url.textContent;
 
-for (const show of document.querySelectorAll('.slideshow')) {
-  const row = show.querySelector('.slides');
-  const dots = [...show.querySelectorAll('.slide-dots input')];
-  const count = row.children.length;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let onScreen = false;
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
+  let video = null; // (the film on show, or about to be)
+  let ahead = null; // (the next film, loading)
 
-  const copy = (img) => Object.assign(img.cloneNode(), { alt: '' });
-  const [first, last] = [copy(row.firstElementChild), copy(row.lastElementChild)];
-  row.prepend(last);
-  row.append(first);
-
-  let current = 0; // (the picture on show, or on its way)
-  let cycling = !reduced.matches;
-  let touching = false;
-  let drag = null;
-
-  // Place 0 is the copy of the last picture, 1 the first picture, and so on
-  const place = () => Math.round(row.scrollLeft / row.clientWidth);
-  const scrollTo = (to, smooth) =>
-    row.scrollTo({ left: to * row.clientWidth, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
-  const showDot = () => { dots[current].checked = true; };
-
-  // Once the row stands still: from a copy, jump to the real one; and see whether the visitor moved it
-  const settle = () => {
-    if (drag || touching) return;
-    const at = (place() - 1 + count) % count;
-    if (place() !== at + 1) scrollTo(at + 1, false);
-    if (at !== current) {
-      current = at;
-      cycling = false;
-    }
-    showDot();
+  const make = (i) => {
+    const name = `videos/rc-${tabs[i].dataset.clip}${narrow.matches ? '-phone' : ''}`;
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, playsInline: true, preload: stopped ? 'none' : 'auto', src: `${name}.mp4` });
+    if (stopped) v.poster = `${name}.webp`;
+    v.setAttribute('aria-hidden', 'true');
+    v.tabIndex = -1;
+    v.dataset.i = i;
+    v.addEventListener('ended', () => { if (v === video) show((i + 1) % tabs.length); });
+    return v;
   };
-  let still;
-  const settleSoon = () => {
-    clearTimeout(still);
-    still = setTimeout(settle, 150);
+
+  const run = () => {
+    if (!video) return;
+    if (onScreen && !document.hidden && !stopped) video.play().catch(() => {}); // (refused: the still stays, the button plays it)
+    else video.pause();
+    pause.classList.toggle('stopped', stopped);
+    pause.setAttribute('aria-label', stopped ? 'Play the tour' : 'Pause the tour');
   };
-  row.addEventListener('scroll', settleSoon, { passive: true });
-  new ResizeObserver(() => scrollTo(current + 1, false)).observe(row);
 
-  let next = Date.now() + SLIDE_MS;
-  setInterval(() => {
-    const waiting = document.hidden || touching || drag || show.matches(':hover, :focus-within');
-    if (!cycling || reduced.matches || waiting) {
-      next = Math.max(next, Date.now() + 1500); // (after a pause, the picture stays a moment longer)
-      return;
-    }
-    if (Date.now() < next) return;
-    next = Date.now() + SLIDE_MS;
-    const to = place() + 1;
-    current = (to - 1) % count;
-    showDot();
-    scrollTo(to, true);
-  }, 250);
-
-  dots.forEach((dot, i) => dot.addEventListener('change', () => {
-    cycling = false;
+  function show(i) {
+    const old = video;
     current = i;
-    scrollTo(i + 1, true);
-  }));
-  show.querySelector('.slide-dots').hidden = false;
-  showDot();
-
-  // A finger on the picture (the swipe itself is the browser's)
-  row.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  for (const end of ['touchend', 'touchcancel']) {
-    row.addEventListener(end, () => {
-      touching = false;
-      settleSoon();
+    const v = video = ahead && +ahead.dataset.i === i ? ahead : make(i);
+    ahead = null;
+    film.append(v);
+    // The old film stays under the new one until there's something to see
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      v.classList.add('on');
+      setTimeout(() => { for (const o of film.querySelectorAll('video')) if (o !== video && o !== v) o.remove(); if (v !== video) v.remove(); }, 400);
+    };
+    if (stopped || v.readyState >= 2) requestAnimationFrame(reveal);
+    else v.addEventListener('loadeddata', reveal, { once: true });
+    old?.pause();
+    tabs.forEach((t, n) => {
+      t.setAttribute('aria-pressed', n === i);
+      t.lastElementChild.style.transform = '';
     });
+    texts.forEach((t, n) => t.classList.toggle('on', n === i));
+    url.textContent = site + tabs[i].dataset.url;
+    // (on phones the buttons are a row that scrolls sideways: keep this one in view, without moving the page)
+    const row = tabs[i].parentElement;
+    if (row.scrollWidth > row.clientWidth) {
+      row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
+    }
+    run();
   }
 
-  // Dragging with a mouse; a drag isn't a click on the link
-  let dragged = false;
-  row.addEventListener('dragstart', (e) => e.preventDefault());
-  show.querySelector('.shot').addEventListener('dragstart', (e) => e.preventDefault());
-  row.addEventListener('pointerdown', (e) => {
-    dragged = false;
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, left: row.scrollLeft, from: place() };
-  });
-  addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const moved = e.clientX - drag.x;
-    if (!dragged && Math.abs(moved) < 6) return;
-    dragged = true;
-    row.classList.add('dragging');
-    row.scrollLeft = drag.left - moved;
-  });
-  const drop = (e) => {
-    if (!drag) return;
-    const moved = e.clientX - drag.x;
-    const { from } = drag;
-    drag = null;
-    if (!dragged) return;
-    // A sixth of the picture is enough to go to the next one
-    const step = Math.abs(moved) > row.clientWidth / 6 ? -Math.sign(moved) : 0;
-    const to = from + step;
-    if (step) {
-      cycling = false;
-      current = (to - 1 + count) % count;
-      showDot();
+  // The line under the button, and loading the next film in time
+  let ticking = 0;
+  const tick = () => {
+    if (video && video.duration) {
+      tabs[current].lastElementChild.style.transform = `scaleX(${video.currentTime / video.duration})`;
+      if (!ahead && !video.paused && video.duration - video.currentTime < 5) {
+        ahead = make((current + 1) % tabs.length);
+        ahead.load();
+      }
     }
-    scrollTo(to, true);
-    setTimeout(() => row.classList.remove('dragging'), reduced.matches ? 0 : 500); // (snapping would cut the glide short)
+    ticking = onScreen && !stopped ? requestAnimationFrame(tick) : 0;
   };
-  addEventListener('pointerup', drop);
-  addEventListener('pointercancel', drop);
-  show.querySelector('.shot').addEventListener('click', (e) => {
-    if (dragged) e.preventDefault();
-    dragged = false;
+  const startTicking = () => { if (!ticking) ticking = requestAnimationFrame(tick); };
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  pause.addEventListener('click', () => {
+    stopped = !stopped;
+    run();
+    startTicking();
   });
+
+  // Swiping the film goes to the next or the one before; a swipe isn't a press on the link
+  let from = null;
+  let swiped = false;
+  film.addEventListener('touchstart', (e) => {
+    swiped = false;
+    from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  film.addEventListener('touchend', (e) => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.x;
+    const dy = e.changedTouches[0].clientY - from.y;
+    from = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    swiped = true;
+    show((current + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length);
+  });
+  tour.querySelector('.shot').addEventListener('click', (e) => {
+    if (swiped) e.preventDefault();
+    swiped = false;
+  });
+
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    if (onScreen && !video) show(0);
+    run();
+    startTicking();
+  }, { threshold: 0.3 }).observe(film);
+  document.addEventListener('visibilitychange', run);
+  narrow.addEventListener('change', () => {
+    ahead = null;
+    if (video) show(current);
+  });
+
+  tour.classList.add('ready');
+  texts[0].classList.add('on');
+  tabs[0].setAttribute('aria-pressed', 'true');
+  tour.querySelector('.tour-tabs').hidden = false;
+  pause.hidden = false;
+  run();
 }
 
 // ---------- People online ----------
