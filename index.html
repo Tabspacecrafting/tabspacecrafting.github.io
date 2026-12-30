@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sacha · Projects</title>
+  <meta name="description" content="Websites and other digital projects by Sacha: Ranked Cinema, Timeline Maker, Record Pace and MCPK Ranked.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>Sacha</span>
+    </a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/Tabspacecrafting">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Things I've built</h1>
+      <p class="lead">
+        Websites for the things I'm curious about: films, timelines, the fastest runs ever, and
+        Minecraft. Each one is made by hand, from the first idea to the last detail.
+      </p>
+      <p class="online" data-online="portfolio" hidden></p>
+    </section>
+
+    <section id="projects" class="projects" aria-label="Projects">
+
+      <!-- Ranked Cinema: live. Dark only, so the same screenshots for both colour schemes; its code is private.
+           The three pictures take turns and can be swiped (script.js, "Slideshow") -->
+      <article class="project">
+        <div class="slideshow">
+          <a class="shot" href="https://rankedcinema.com/" aria-label="Open Ranked Cinema">
+            <div class="shot-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">rankedcinema.com</span>
+            </div>
+            <div class="slides" tabindex="-1">
+              <img src="images/rc-top-films.webp" width="1600" height="960"
+                   alt="Ranked Cinema's Top films page: film posters numbered from 1, each with its average score out of 10">
+              <img src="images/rc-ratings.webp" width="1600" height="960"
+                   alt="A graph of 917 ratings on Ranked Cinema, one coloured bar for every tenth of a point">
+              <img src="images/rc-cinema-sort.webp" width="1600" height="960"
+                   alt="The game Cinema Sort: five films in order of release on a timeline, and a sixth to place">
+            </div>
+          </a>
+          <div class="shot-foot">
+            <p class="shot-credit">
+              Film posters © their studios, from <a href="https://www.themoviedb.org/">TMDB</a>.
+            </p>
+            <div class="slide-dots" role="radiogroup" aria-label="Choose a picture" hidden>
+              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Top films" title="Top films">
+              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Ratings graph" title="Ratings graph">
+              <input type="radio" name="rc-slide" autocomplete="off" aria-label="Cinema Sort" title="Cinema Sort">
+            </div>
+          </div>
+        </div>
+        <div class="about-project">
+          <div class="project-head">
+            <img class="app-icon" src="images/ranked-cinema.svg" alt="" width="44" height="44">
+            <div>
+              <h2>Ranked Cinema</h2>
+              <span class="status live">Live</span><span class="online" data-online="ranked-cinema" hidden></span>
+            </div>
+          </div>
+          <p>
+            Rate, review, rank and talk about films, shows, seasons and episodes.
+          </p>
+          <ul class="points">
+            <li>Rate with decimals. When two titles tie, it asks which you liked more, so your list is an exact order</li>
+            <li>Follow friends to see their scores next to yours, and import your ratings from other platforms</li>
+            <li>Film games to play in between, like Film Draft, Cinema Sort and Name That Frame</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Cloudflare</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://rankedcinema.com/">Open the site</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Timeline Maker: live on GitHub Pages -->
+      <article class="project">
+        <a class="shot" href="https://tabspacecrafting.github.io/timeline-maker/" aria-label="Open Timeline Maker">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">tabspacecrafting.github.io/timeline-maker</span>
+          </div>
+          <picture>
+            <source srcset="images/tm-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="images/tm-light.webp" width="1600" height="960"
+                 alt="Timeline Maker's home screen, previewing the Apollo 11 example: launch, landing and splashdown on a timeline">
+          </picture>
+        </a>
+        <div class="about-project">
+          <div class="project-head">
+            <img class="app-icon" src="images/timeline-maker.svg" alt="" width="44" height="44">
+            <div>
+              <h2>Timeline Maker</h2>
+              <span class="status live">Live</span><span class="online" data-online="timeline-maker" hidden></span>
+            </div>
+          </div>
+          <p>
+            Make timelines in the browser: moments and periods with tags, colours, notes, photos
+            and links, on an axis you can scroll and zoom from seconds to billions of years.
+          </p>
+          <ul class="points">
+            <li>Five kinds of timeline: dates and times, years (BC/AD), the calendar year, plain numbers, or your own units</li>
+            <li>Vertical or horizontal, with a mini timeline, smooth zooming and five example timelines to try</li>
+            <li>Nothing to sign up for: it saves in your browser and to a file you can share</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>No framework</li><li>GitHub Pages</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://tabspacecrafting.github.io/timeline-maker/">Open the site</a>
+            <a class="btn" href="https://github.com/Tabspacecrafting/timeline-maker">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Record Pace: not public yet -->
+      <article class="project">
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">Record Pace</span>
+          </div>
+          <picture>
+            <source srcset="images/rp-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="images/rp-light.webp" width="1600" height="581" loading="lazy"
+                 alt="Record Pace's curve: Usain Bolt's 200 m at the start of a line of record runs out to 10 km, with distance, speed and the race clock above it">
+          </picture>
+          <figcaption>
+            Photo of Usain Bolt by
+            <a href="https://commons.wikimedia.org/wiki/User:Barcex">Barcex</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>,
+            from <a href="https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_(cropped).jpg">Wikimedia Commons</a>.
+          </figcaption>
+        </figure>
+        <div class="about-project">
+          <div class="project-head">
+            <img class="app-icon" src="images/record-pace.svg" alt="" width="44" height="44">
+            <div>
+              <h2>Record Pace</h2>
+              <span class="status soon">Not public yet</span>
+            </div>
+          </div>
+          <p>
+            The fastest anyone has ever run at every distance, drawn as one animated curve, with
+            the videos of the record races playing in step with it.
+          </p>
+          <ul class="points">
+            <li>Each race is modelled through every split time that's known, so the curve shows who was fastest at any point, even mid-race</li>
+            <li>Leaderboards for 48 events with World Athletics points, and 100 m and 200 m times adjusted for wind and altitude</li>
+            <li>A page where visitors time the race videos frame by frame and check each other's work</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>JavaScript</li><li>Node.js data pipeline</li><li>SQLite</li><li>YouTube embeds</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MCPK Ranked: being made -->
+      <article class="project">
+        <div class="shot shot-placeholder">
+          <img src="images/mcpk-blocks.svg" alt="" width="32" height="12">
+          <span>Coming soon</span>
+        </div>
+        <div class="about-project">
+          <div class="project-head">
+            <img class="app-icon" src="images/mcpk-ranked.svg" alt="" width="44" height="44">
+            <div>
+              <h2>MCPK Ranked</h2>
+              <span class="status wip">In progress</span>
+            </div>
+          </div>
+          <p>
+            A Minecraft server, with a website to go with it. More about it here once it's ready
+            to play.
+          </p>
+          <ul class="tags" aria-label="Built with">
+            <li>Minecraft server</li><li>Website</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>
+        I'm Sacha. I build these projects in my spare time, and I care about the details: how a
+        page feels to use, that it works on a phone, and that every photo and number on it can be
+        traced to where it came from.
+      </p>
+      <p>
+        The code for my public projects is on
+        <a href="https://github.com/Tabspacecrafting">GitHub</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Sacha</span>
+    <a href="https://github.com/Tabspacecrafting">github.com/Tabspacecrafting</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
